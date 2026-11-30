@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block main %}
+<h1>{{ b.name }}</h1>
+<div class="grid g4">
+  <div class="card stat"><div class="n">{{ score }}%</div><div class="l">AgentReady profile score</div></div>
+  <div class="card stat"><div class="n">{{ ai_hits }}</div><div class="l">AI agent visits (30 days)</div></div>
+  <div class="card stat"><div class="n">{{ agent_bookings }}</div><div class="l">Bookings &amp; quotes from AI agents</div></div>
+  <div class="card stat"><div class="n" style="color:var(--amber)">{{ pending }}</div><div class="l">Waiting for your reply</div></div>
+</div>
+<div class="grid g2">
+  <div class="card">
+    <h3>Profile checklist</h3>
+    <div class="meter" style="margin-bottom:12px"><div style="width:{{ score }}%"></div></div>
+    {% for it in items %}<div>{{ '✅' if it[1] else '⬜' }} {{ it[0] }}</div>{% endfor %}
+    <p><a class="btn sec" href="/app/profile">Complete profile</a></p>
+  </div>
+  <div class="card">
+    <h3>Which AIs are reading you</h3>
+    <table>{% for a in by_agent %}<tr><td>{{ a[0] }}</td><td><b>{{ a[1] }}</b></td></tr>{% else %}<tr><td class="muted">No visits yet. Share your links below.</td></tr>{% endfor %}</table>
+  </div>
+</div>
+<div class="card">
+  <h3>Your agent endpoints</h3>
+  <table>
+    <tr><td>MCP server (ChatGPT / Claude connectors)</td><td><code>{{ base }}/mcp/{{ b.slug }}</code></td></tr>
+    <tr><td>llms.txt</td><td><a href="/b/{{ b.slug }}/llms.txt" hx-boost="false" target="_blank"><code>{{ base }}/b/{{ b.slug }}/llms.txt</code></a></td></tr>
+    <tr><td>JSON-LD</td><td><a href="/b/{{ b.slug }}/jsonld" hx-boost="false" target="_blank"><code>{{ base }}/b/{{ b.slug }}/jsonld</code></a></td></tr>
+    <tr><td>OpenAPI</td><td><a href="/b/{{ b.slug }}/openapi.json" hx-boost="false" target="_blank"><code>{{ base }}/b/{{ b.slug }}/openapi.json</code></a></td></tr>
+    <tr><td>Public profile</td><td><a href="/b/{{ b.slug }}" hx-boost="false" target="_blank"><code>{{ base }}/b/{{ b.slug }}</code></a></td></tr>
+  </table>
+  <p><b>Add to your own website</b> (paste before <code>&lt;/head&gt;</code>). Adds your structured data and llms.txt link automatically:</p>
+  <pre><code>&lt;script src="{{ base }}/b/{{ b.slug }}/embed.js" async&gt;&lt;/script&gt;</code></pre>
+</div>
+{% endblock %}

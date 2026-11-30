@@ -1,0 +1,62 @@
+{% extends "base.html" %}
+{% block title %}Business profile{% endblock %}
+{% block main %}
+<h1>Business profile</h1>
+<p class="muted">This is what AI assistants will read and repeat. Be specific: what you do, where, and for how much.</p>
+<form method="post" action="/app/profile" class="card">
+  <div class="form-row">
+    <label>Business name<input name="name" value="{{ b.name }}" required></label>
+    <label>Category / trade<input name="category" value="{{ b.category }}" placeholder="Plumber, boiler service"></label>
+    <label>Website<input name="website" value="{{ b.website }}" placeholder="https://"></label>
+  </div>
+  <label>Description<textarea name="description" rows="3" placeholder="Gas Safe plumbers covering Ipswich and East Suffolk…">{{ b.description }}</textarea></label>
+  <div class="form-row">
+    <label>Phone<input name="phone" value="{{ b.phone }}"></label>
+    <label>Email<input name="email" value="{{ b.email }}"></label>
+    <label>Street address<input name="address" value="{{ b.address }}"></label>
+    <label>Town<input name="town" value="{{ b.town }}"></label>
+    <label>Postcode<input name="postcode" value="{{ b.postcode }}"></label>
+    <label>Areas served (comma separated)<input name="areas" value="{{ areas }}" placeholder="Ipswich, IP4, Felixstowe"></label>
+  </div>
+  <div class="form-row">
+    <label>How customers book<select name="booking_mode"><option value="booking" {{ 'selected' if b.booking_mode=='booking' }}>Fixed appointment slots</option><option value="quote" {{ 'selected' if b.booking_mode=='quote' }}>Quote / call-back requests</option></select></label>
+    <label>Slot length (minutes)<input type="number" name="slot_minutes" value="{{ b.slot_minutes }}"></label>
+    <label><br><input type="checkbox" name="published" style="width:auto" {{ 'checked' if b.published }}> Live to AI agents</label>
+  </div>
+  <h3>Opening hours <span class="small muted">(e.g. 08:00-17:00, blank = closed)</span></h3>
+  <div class="form-row">{% for d in days %}<label>{{ d.d }}<input name="h{{ d.i }}" value="{{ d.h }}"></label>{% endfor %}</div>
+  <button class="btn">Save profile</button>
+</form>
+
+<div class="card">
+  <h3>Services &amp; prices</h3>
+  <table>
+    <tr><th>Service</th><th>Price</th><th>Length</th><th></th></tr>
+    {% for s in services %}<tr><td><b>{{ s.name }}</b><br><span class="small muted">{{ s.description }}</span></td><td>{{ s.price }}</td><td>{{ s.duration }} min</td>
+      <td><form method="post" action="/app/services/{{ s.id }}/delete"><button class="btn sm sec">Remove</button></form></td></tr>
+    {% else %}<tr><td colspan="4" class="muted">No services yet.</td></tr>{% endfor %}
+  </table>
+  <form method="post" action="/app/services" style="margin-top:14px">
+    <div class="form-row">
+      <label>Service name<input name="name" required></label>
+      <label>Price from (£)<input name="price" placeholder="85"></label>
+      <label>Length (minutes)<input type="number" name="duration_min" value="60"></label>
+    </div>
+    <div class="form-row">
+      <label style="grid-column:span 2">Short description<input name="description"></label>
+      <label>Price note<input name="price_note" placeholder="parts extra"></label>
+    </div>
+    <button class="btn sec">Add service</button>
+  </form>
+</div>
+
+<div class="card">
+  <h3>FAQs</h3>
+  {% for f in faqs %}<div class="flex" style="border-bottom:1px solid var(--line);padding:6px 0"><div><b>{{ f.question }}</b><br><span class="muted">{{ f.answer }}</span></div>
+    <form class="right" method="post" action="/app/faqs/{{ f.id }}/delete"><button class="btn sm sec">Remove</button></form></div>{% endfor %}
+  <form method="post" action="/app/faqs" style="margin-top:14px">
+    <div class="form-row"><label>Question<input name="question" required></label><label style="grid-column:span 2">Answer<input name="answer" required></label></div>
+    <button class="btn sec">Add FAQ</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Bookings & quotes{% endblock %}
+{% block main %}
+<h1>Bookings &amp; quote requests</h1>
+<div class="card">
+<table>
+  <tr><th>Received</th><th>Type</th><th>Customer</th><th>Service / when</th><th>Details</th><th>Source</th><th>Status</th><th></th></tr>
+  {% for k in list %}
+  <tr>
+    <td class="small">{{ k.created_at[:16]|replace('T',' ') }}</td>
+    <td>{{ k.kind }}</td>
+    <td><b>{{ k.customer_name }}</b><br><span class="small muted">{{ k.customer_phone }} {{ k.customer_email }}</span></td>
+    <td>{{ k.service_name or '—' }}<br><span class="small">{{ (k.start_at[:16]|replace('T',' ')) if k.start_at else 'call back' }}</span></td>
+    <td class="small">{{ k.details }}</td>
+    <td><span class="badge b-{{ k.source }}">{{ k.source }}</span><br><span class="small muted">{{ k.agent }}</span></td>
+    <td><span class="badge b-{{ k.status }}">{{ k.status }}</span></td>
+    <td style="white-space:nowrap">{% if k.status == 'pending' %}
+      <form class="inline" method="post" action="/app/bookings/{{ k.id }}/status"><input type="hidden" name="status" value="accepted"><button class="btn sm">Accept</button></form>
+      <form class="inline" method="post" action="/app/bookings/{{ k.id }}/status"><input type="hidden" name="status" value="declined"><button class="btn sm sec">Decline</button></form>{% endif %}</td>
+  </tr>
+  {% else %}<tr><td colspan="8" class="muted">No bookings yet.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Directory of AI-bookable UK businesses{% endblock %}
+{% block body %}
+<div style="max-width:900px;margin:30px auto;padding:0 16px">
+  <a href="/">◆ AgentReady</a>
+  <h1>AI-bookable businesses</h1>
+  <p class="muted">Every business here can be queried and booked by AI agents through MCP. Agents: <code>/mcp</code> · <a href="/llms.txt">llms.txt</a></p>
+  {% for b in list %}
+  <div class="card"><h3><a href="/b/{{ b.slug }}">{{ b.name }}</a></h3><p class="small muted">{{ b.category }} · {{ b.town }} {{ b.postcode }} · {{ 'instant booking' if b.booking_mode=='booking' else 'quotes' }}</p><p>{{ b.description }}</p></div>
+  {% else %}<p>No businesses yet.</p>{% endfor %}
+</div>
+{% endblock %}

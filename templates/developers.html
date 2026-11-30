@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Developers & AI agents{% endblock %}
+{% block body %}
+<div style="max-width:900px;margin:30px auto;padding:0 16px">
+  <a href="/">◆ AgentReady</a>
+  <h1>For developers and AI agents</h1>
+  <p>AgentReady exposes verified UK local-business data with live availability through the <b>Model Context Protocol</b> (Streamable HTTP, stateless JSON-RPC 2.0) and a REST API. No key needed for read and booking-request tools; businesses confirm every booking.</p>
+  <h3>MCP endpoints</h3>
+  <ul>
+    <li>Directory (all businesses): <code>{{ base }}/mcp</code> · tools: <code>search_businesses</code>, <code>get_business_info</code>, <code>list_services</code>, <code>check_availability</code>, <code>create_booking</code>, <code>request_quote</code> (pass <code>business</code> slug)</li>
+    <li>Single business: <code>{{ base }}/mcp/&lt;slug&gt;</code> (same tools, no <code>business</code> argument)</li>
+  </ul>
+  <p>Add as a custom connector in Claude or ChatGPT using the URL above.</p>
+  <h3>Try it</h3>
+<pre><code>curl -s {{ base }}/mcp -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_businesses","arguments":{"query":"boiler","location":"Ipswich"}}}'
+
+curl -s {{ base }}/mcp/orwell-plumbing-heating -H 'content-type: application/json' -d '{"jsonrpc":"2.0","id":2,"method":"tools/call","params":{"name":"check_availability","arguments":{"date":"2026-12-03"}}}'</code></pre>
+  <h3>REST</h3>
+  <ul>
+    <li><code>GET /api/v1/search?q=electrician&amp;location=IP12</code></li>
+    <li><code>GET /api/v1/b/&lt;slug&gt;</code> · <code>GET /api/v1/b/&lt;slug&gt;/availability?date=YYYY-MM-DD</code></li>
+    <li><code>POST /api/v1/b/&lt;slug&gt;/bookings</code> with JSON <code>{"service_id","start":"YYYY-MM-DDTHH:MM","customer_name","customer_email","customer_phone","details"}</code>. Omit <code>start</code> for a quote request.</li>
+    <li>Per business: <code>/b/&lt;slug&gt;/llms.txt</code>, <code>/b/&lt;slug&gt;/jsonld</code>, <code>/b/&lt;slug&gt;/openapi.json</code>, <code>/b/&lt;slug&gt;/agent.json</code></li>
+  </ul>
+</div>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Get found and booked by AI assistants{% endblock %}
+{% block body %}
+<style>
+.top{display:flex;align-items:center;padding:18px 8vw;background:var(--ink);color:#fff}.top a{color:#fff;margin-left:18px;text-decoration:none}
+.hero{background:radial-gradient(circle at 80% 0,#3b2aa8,#1b1340 60%);color:#fff;padding:64px 8vw 70px}
+.hero h1{font-size:46px;max-width:860px}.hero p{font-size:19px;max-width:720px;color:#d8d3ff}
+.auditbox{background:#fff;border-radius:16px;padding:18px;max-width:720px;color:var(--ink);margin-top:24px}
+.auditbox form{display:flex;gap:8px}.auditbox input{font-size:17px;padding:12px}
+.sec{padding:56px 8vw}.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.price h2{font-size:34px;margin:6px 0}
+.stat-strip{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px;max-width:900px}
+.stat-strip div{background:rgba(255,255,255,.08);border-radius:12px;padding:14px}.stat-strip b{font-size:26px;display:block}
+@media(max-width:900px){.steps,.price,.stat-strip{grid-template-columns:1fr}.hero h1{font-size:32px}.auditbox form{flex-direction:column}}
+.htmx-indicator{display:none}.htmx-request .htmx-indicator{display:inline}.htmx-request.htmx-indicator{display:inline}
+</style>
+<div class="top"><b>◆ AgentReady</b><div class="right"><a href="/directory">Directory</a><a href="/developers">Developers</a>{% if logged_in %}<a href="/app">Dashboard →</a>{% else %}<a href="/login">Log in</a><a href="/signup">Get started free</a>{% endif %}</div></div>
+<div class="hero">
+  <h1>Customers now ask ChatGPT for a plumber. Does it book you?</h1>
+  <p>AgentReady makes your business readable, trustworthy and <b>bookable</b> by ChatGPT, Claude, Gemini and Perplexity, with a verified profile, structured data, llms.txt and a live MCP booking endpoint. Set up in 5 minutes.</p>
+  <div class="stat-strip">
+    <div><b>45%</b>of consumers now use AI to find local services</div>
+    <div><b>1.2%</b>of local businesses get recommended by ChatGPT</div>
+    <div><b>£49</b>a month to be one of them</div>
+  </div>
+  <div class="auditbox">
+    <b>Free AI Visibility Audit</b>: see what AI assistants can and can't read about your business.
+    <form hx-post="/audit" hx-target="#audit" hx-indicator="#spin" hx-boost="false" style="margin-top:10px">
+      <input name="url" placeholder="yourbusiness.co.uk" required>
+      <button class="btn" style="font-size:16px">Scan my site</button>
+    </form>
+    <span id="spin" class="htmx-indicator small muted">Scanning… (up to 15 seconds)</span>
+  </div>
+</div>
+<div id="audit" style="padding:0 8vw"></div>
+<div class="sec">
+  <h2>How it works</h2>
+  <div class="steps">
+    <div class="card"><h3>1 · Describe your business</h3><p>Services, prices, hours, areas you cover, FAQs. We turn it into schema.org data, an llms.txt file and an agent manifest.</p></div>
+    <div class="card"><h3>2 · Go live everywhere</h3><p>Paste one line into your website, or use your AgentReady page. AI crawlers can read you, and agents can call your MCP endpoint for live availability.</p></div>
+    <div class="card"><h3>3 · Get booked</h3><p>ChatGPT or Claude checks your slots and books, or sends a quote request. You accept with one tap and see exactly which AI sent the job.</p></div>
+  </div>
+</div>
+<div class="sec" style="background:#fff">
+  <h2>Pricing</h2>
+  <div class="price">
+    <div class="card"><b>Free</b><h2>£0</h2><p class="muted">AI Visibility Audit · public profile · llms.txt · JSON-LD</p></div>
+    <div class="card" style="border:2px solid var(--brand)"><b>Pro</b><h2>£49<span class="small muted">/mo</span></h2><p class="muted">Live MCP booking endpoint · availability · quote requests · AI traffic analytics · embed script</p></div>
+    <div class="card"><b>Agency</b><h2>£299<span class="small muted">/mo</span></h2><p class="muted">25 client businesses · white-label · bulk audits · reseller margin</p></div>
+  </div>
+  <p class="small muted" style="margin-top:20px">Try the demo: log in with <b>demo@agentready.uk</b> / <b>demo1234</b></p>
+</div>
+{% endblock %}

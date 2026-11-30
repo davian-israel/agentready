@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}AI agent traffic{% endblock %}
+{% block main %}
+<h1>AI agent traffic</h1>
+<p class="muted">Every time an AI crawler reads your profile or an agent calls your MCP endpoint, it shows up here.</p>
+<div class="card">
+<table>
+  <tr><th>When (UTC)</th><th>Agent</th><th>Type</th><th>What it accessed</th></tr>
+  {% for h in rows %}<tr><td class="small">{{ h.at }}</td><td><b>{{ h.agent }}</b></td><td><span class="badge b-{{ h.kind }}">{{ h.kind }}</span></td><td class="small"><code>{{ h.path }}</code></td></tr>
+  {% else %}<tr><td colspan="4" class="muted">No traffic yet.</td></tr>{% endfor %}
+</table>
+</div>
+{% endblock %}

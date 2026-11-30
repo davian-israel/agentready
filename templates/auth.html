@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}{{ 'Get started' if mode=='signup' else 'Log in' }}{% endblock %}
+{% block body %}
+<div style="max-width:420px;margin:70px auto">
+  <a href="/" style="text-decoration:none;color:var(--ink)"><h2>◆ AgentReady</h2></a>
+  <div class="card">
+  {% if mode == 'signup' %}
+    <h3>Make your business AI-ready</h3>
+    {% if error %}<p class="badge b-bad">{{ error }}</p>{% endif %}
+    <form method="post" action="/signup">
+      <label>Business name<input name="business" required></label>
+      <label>Town<input name="town" placeholder="Ipswich"></label>
+      <label>Your name<input name="name" required></label>
+      <label>Email<input name="email" type="email" required></label>
+      <label>Password (8+ characters)<input name="password" type="password" minlength="8" required></label>
+      <button class="btn">Create free account</button>
+    </form>
+    <p class="small muted">Have an account? <a href="/login">Log in</a></p>
+  {% else %}
+    <h3>Log in</h3>
+    {% if error %}<p class="badge b-bad">{{ error }}</p>{% endif %}
+    <form method="post" action="/login">
+      <label>Email<input name="email" type="email" value="{{ demo_email }}" required></label>
+      <label>Password<input name="password" type="password" value="{{ demo_password }}" required></label>
+      <button class="btn">Log in</button>
+    </form>
+    <p class="small muted">Pre-filled with the demo business. <a href="/signup">Create your own</a></p>
+  {% endif %}
+  </div>
+</div>
+{% endblock %}

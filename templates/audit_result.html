@@ -1,0 +1,18 @@
+<div class="card" style="margin-top:24px">
+{% if r.error %}
+  <h3>Couldn't scan that site</h3><p>{{ r.error }}</p>
+{% else %}
+  <div class="flex">
+    <div><h2 style="margin:0">AI Visibility Score: {{ r.score }}/100 <span class="badge {{ 'b-ok' if r.score >= 70 else ('b-warn' if r.score >= 40 else 'b-bad') }}">Grade {{ r.grade }}</span></h2>
+    <div class="small muted">{{ r.url }}</div></div>
+    <a class="btn right" href="/signup">Fix all of this in 5 minutes →</a>
+  </div>
+  <div class="meter" style="margin:14px 0"><div style="width:{{ r.score }}%"></div></div>
+  <table>
+    <tr><th></th><th>Check</th><th>What we found</th><th>How to fix</th><th>Points</th></tr>
+    {% for c in r.checks %}
+    <tr><td>{{ '✅' if c.passed else '❌' }}</td><td><b>{{ c.name }}</b></td><td class="small">{{ c.detail }}</td><td class="small muted">{{ c.fix }}</td><td>{{ c.points }}/{{ c.max }}</td></tr>
+    {% endfor %}
+  </table>
+{% endif %}
+</div>

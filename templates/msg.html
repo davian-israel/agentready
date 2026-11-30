@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block body %}
+<div style="max-width:560px;margin:90px auto;text-align:center" class="card">
+  <h2>{{ title }}</h2>
+  <p>{{ msg }}</p>
+  {% if back %}<a class="btn sec" href="{{ back }}">Back</a>{% endif %}
+</div>
+{% endblock %}

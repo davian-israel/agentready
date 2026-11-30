@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}{{ b.name }}, {{ b.town }}{% endblock %}
+{% block desc %}{{ b.description }}{% endblock %}
+{% block head %}
+<script type="application/ld+json">{{ ld|safe }}</script>
+<link rel="alternate" type="text/plain" title="llms.txt" href="/b/{{ b.slug }}/llms.txt">
+<link rel="alternate" type="application/json" title="agent manifest" href="/b/{{ b.slug }}/agent.json">
+{% endblock %}
+{% block body %}
+<div style="max-width:860px;margin:30px auto;padding:0 16px">
+  <div class="small"><a href="/directory">← AgentReady directory</a></div>
+  <h1>{{ b.name }}</h1>
+  <p class="muted">{{ b.category }} · {{ b.town }} {{ b.postcode }}</p>
+  <p>{{ b.description }}</p>
+  {% if booked %}<p class="badge b-ok">Request sent.</p>{% endif %}
+  <div class="grid g2">
+    <div class="card">
+      <h3>Services</h3>
+      {% for s in services %}<p><b>{{ s.name }}</b> · {{ s.price }} · {{ s.duration }} min<br><span class="small muted">{{ s.description }}</span></p>{% endfor %}
+    </div>
+    <div class="card">
+      <h3>Contact &amp; hours</h3>
+      <p>📞 <a href="tel:{{ b.phone }}">{{ b.phone }}</a><br>✉️ {{ b.email }}<br>📍 {{ b.address }}, {{ b.town }} {{ b.postcode }}</p>
+      <p class="small">Areas: {{ b.area_served|join(', ') }}</p>
+      <table class="small">{% for h in hours %}<tr><td>{{ h[0] }}</td><td>{{ h[1] }}</td></tr>{% endfor %}</table>
+    </div>
+  </div>
+  <div class="card">
+    <h3>{{ 'Book an appointment' if b.booking_mode=='booking' else 'Request a quote' }}</h3>
+    <form method="post" action="/b/{{ b.slug }}/book" hx-boost="false">
+      <div class="form-row">
+        <label>Service<select name="service_id">{% for s in services %}<option value="{{ s.id }}">{{ s.name }}</option>{% endfor %}</select></label>
+        {% if b.booking_mode=='booking' %}
+        <label>Time ({{ date }})<select name="start">{% for t in slots %}<option value="{{ t }}">{{ t[11:] }}</option>{% else %}<option value="">No slots, send as call-back</option>{% endfor %}</select></label>
+        {% endif %}
+        <label>Your name<input name="name" required></label>
+        <label>Phone<input name="phone"></label>
+        <label>Email<input name="email" type="email"></label>
+      </div>
+      <label>Details<textarea name="details" rows="2"></textarea></label>
+      <button class="btn">Send request</button>
+    </form>
+    {% if b.booking_mode=='booking' %}<form method="get" action="/b/{{ b.slug }}" class="flex small" style="margin-top:8px" hx-boost="false"><span>Other date:</span><input type="date" name="date" value="{{ date }}" style="width:auto"><button class="btn sm sec">Show times</button></form>{% endif %}
+  </div>
+  {% if faqs %}<div class="card"><h3>FAQs</h3>{% for f in faqs %}<p><b>{{ f.question }}</b><br>{{ f.answer }}</p>{% endfor %}</div>{% endif %}
+  <p class="small muted">AI agents: connect via MCP at <code>{{ base }}/mcp/{{ b.slug }}</code> · <a href="/b/{{ b.slug }}/llms.txt">llms.txt</a> · <a href="/b/{{ b.slug }}/openapi.json">OpenAPI</a>. Verified by AgentReady.</p>
+</div>
+{% endblock %}

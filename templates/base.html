@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AgentReady{% endblock %} · AgentReady</title>
+<meta name="description" content="{% block desc %}Get your business found and booked by ChatGPT, Claude, Gemini and Perplexity.{% endblock %}">
+<script src="https://unpkg.com/htmx.org@2.0.4"></script>
+{% block head %}{% endblock %}
+<style>
+:root{--ink:#1b1340;--muted:#5f5b78;--line:#e6e3f0;--bg:#f7f6fb;--brand:#5b3df5;--brand2:#22d3a6;--red:#c0392b;--amber:#b7791f;--green:#2f855a}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:var(--ink);background:var(--bg);font-size:15px;line-height:1.55}
+a{color:var(--brand)}h1,h2,h3{line-height:1.2;margin:.2em 0 .5em}
+.shell{display:grid;grid-template-columns:220px 1fr;min-height:100vh}
+aside{background:var(--ink);color:#d4cff0;padding:20px 14px;position:sticky;top:0;height:100vh}
+aside .logo{color:#fff;font-weight:800;font-size:20px;margin:0 8px 22px}
+aside a{display:block;color:#d4cff0;text-decoration:none;padding:8px 10px;border-radius:8px;margin-bottom:2px}
+aside a.on,aside a:hover{background:#2e2468;color:#fff}
+aside .org{font-size:12px;color:#9d97c4;margin:20px 8px 6px}
+main{padding:28px 34px;max-width:1150px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin-bottom:18px}
+.grid{display:grid;gap:16px}.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g4{grid-template-columns:repeat(4,1fr)}
+.stat .n{font-size:30px;font-weight:800}.stat .l{color:var(--muted);font-size:13px}
+table{width:100%;border-collapse:collapse}th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;background:#efedf7;color:var(--muted)}
+.b-pending,.b-warn{background:#fff6e5;color:var(--amber)}.b-accepted,.b-ok,.b-mcp{background:#e6f6ef;color:var(--green)}.b-declined,.b-bad{background:#fdecea;color:var(--red)}.b-api{background:#e8e4ff;color:var(--brand)}
+.btn{display:inline-block;border:0;border-radius:9px;padding:9px 15px;font-weight:600;cursor:pointer;background:var(--brand);color:#fff;text-decoration:none;font-size:14px}
+.btn.sec{background:#ebe8f7;color:var(--ink)}.btn.sm{padding:4px 9px;font-size:12px}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid #d3cfe6;border-radius:8px;width:100%;background:#fff}
+label{font-size:13px;color:var(--muted);display:block;margin-bottom:10px}
+.form-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.muted{color:var(--muted)}.small{font-size:12px}
+code,pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px}pre{background:#151032;color:#e9e6ff;padding:14px;border-radius:10px;overflow:auto}
+code{background:#efedf7;padding:1px 5px;border-radius:5px}pre code{background:none;padding:0}
+.flex{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.right{margin-left:auto}form.inline{display:inline}
+.meter{height:12px;background:#eee;border-radius:99px;overflow:hidden}.meter div{height:100%;background:linear-gradient(90deg,var(--brand),var(--brand2))}
+@media(max-width:900px){.shell{grid-template-columns:1fr}aside{position:static;height:auto}.g3,.g2,.g4,.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body hx-boost="true">
+{% block body %}
+<div class="shell">
+<aside>
+  <div class="logo">◆ AgentReady</div>
+  <a href="/app" class="{{ 'on' if nav=='dashboard' }}">Dashboard</a>
+  <a href="/app/profile" class="{{ 'on' if nav=='profile' }}">Business profile</a>
+  <a href="/app/bookings" class="{{ 'on' if nav=='bookings' }}">Bookings &amp; quotes</a>
+  <a href="/app/traffic" class="{{ 'on' if nav=='traffic' }}">AI agent traffic</a>
+  <a href="/b/{{ b.slug }}" hx-boost="false" target="_blank">Public page ↗</a>
+  <a href="/developers">Developers</a>
+  <div class="org">{{ b.name }}<br>{{ email }}</div>
+  <form method="post" action="/logout"><button class="btn sec sm">Log out</button></form>
+</aside>
+<main>{% block main %}{% endblock %}</main>
+</div>
+{% endblock %}
+</body>
+</html>
